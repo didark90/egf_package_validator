@@ -1,0 +1,50 @@
+{
+  "core": [
+    {
+      "clause": "12.1",
+      "select": "/egf/manifest/*[not(self::item)] | /egf/sequence/*[not(self::scene)] | /egf/settings/*[not(self::setting)]",
+      "message": "Unexpected child in manifest, sequence or settings."
+    },
+    {
+      "clause": "12.1",
+      "select": "/egf[count(metadata)!=1 or count(manifest)!=1 or count(sequence)!=1 or count(settings)!=1]",
+      "message": "Each required core section must occur exactly once in the EGF namespace (unqualified)."
+    }
+  ],
+  "core11": [
+    {
+      "clause": "9.1.3.2",
+      "select": "/egf/manifest/item[@role='background_audio'][not(@scope-from = /egf/sequence/scene/@ref)]",
+      "message": "background_audio requires scope-from identifying a Scene in the sequence."
+    },
+    {
+      "clause": "9.1.3.2",
+      "select": "/egf/manifest/item[@role='background_audio'][not(@scope-to = /egf/sequence/scene/@ref)]",
+      "message": "background_audio requires scope-to identifying a Scene in the sequence."
+    },
+    {
+      "clause": "9.1.3.4",
+      "select": "/egf/manifest/item[@role='foreground_audio'][not(@scene-ref = /egf/sequence/scene/@ref)]",
+      "message": "foreground_audio requires scene-ref identifying a Scene in the sequence."
+    },
+    {
+      "clause": "9.2",
+      "select": "/egf/manifest/descendant-or-self::*[starts-with(@role,'x-')]",
+      "message": "Custom role in a strict EGF 1.1 manifest."
+    }
+  ],
+  "scene11": [
+    {
+      "clause": "9.2",
+      "select": "descendant-or-self::*[starts-with(@role,'x-')]",
+      "message": "Custom role in a strict EGF 1.1 Scene."
+    }
+  ],
+  "container": [
+    {
+      "clause": "6",
+      "select": "/container[count(rootfiles)!=1 or count(rootfiles/rootfile)!=1]",
+      "message": "Expected one rootfiles element with one rootfile in the unqualified namespace."
+    }
+  ]
+}
